@@ -16,10 +16,10 @@ let playerSettings = {
 let inventory;
 
 let keys = {
-  w : false,
-  a : false,
-  s : false,
-  d : false,
+  'w': false,
+  'a' : false,
+  's' : false,
+  'd' : false,
 } ;
 
 
@@ -59,15 +59,23 @@ function draw() {
   background(220);
   recordIfKeyDown(key);
 
+  console.log(keys);
 
 }
 
 
 function recordIfKeyDown(e) {
-  if (`${e}` in keys && keyIsDown(e)) {
-    let find = keys.find(thing => thing.e )
-    console.log(keys.hasOwnProperty(e));
+  let key = `${e}`;
+  if (key in keys) {
+    if (keyIsDown(e)) {
+      keys[key] = true;
+    }
+    else {
+      keys[key] = false;
+    }
   }
+
+  
 }
 
 
