@@ -2,7 +2,7 @@
 
 ## Description
 
-- Translating “ULTRAKILL-esque” combat into 2d and combining it with the DMC5 sandbox.
+- Translating ULTRAKILL combat into 2d and combining it with the DMC5 sandbox.
 
 ## Needs To Have List
 
@@ -22,6 +22,6 @@
 
 ## Nice TO Have List
 
-- 1
-- 2
-- 3
+- Original Sprites
+- Style Counter
+- Increasing and decreasing screen size depending on the distance between player and dummy

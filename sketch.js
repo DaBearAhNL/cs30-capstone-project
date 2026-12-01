@@ -79,7 +79,7 @@ async function setup() {
 
 function draw() {
   background(220);
-  checkKeyStates();
+  keyStateBooleans();
 
   player.move();
   player.display();
@@ -90,7 +90,7 @@ function draw() {
 
 
 
-function checkKeyStates() { // 2 and a half work periods and this is the code i just needed, omfg bruh
+function keyStateBooleans() { // 2 and a half work periods and this is the code i just needed, omfg bruh
   for (k in keys) {
     keys[k] = false;
     if (keyIsDown(k)) {
