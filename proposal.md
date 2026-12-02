@@ -7,21 +7,22 @@
 ## Needs To Have List
 
 - Advanced base movement settings : 
-- Wall jumping
-- Dashing
-- Ground slams
+    - Wall jumping
+    - Dashing
+    - Ground slams
 
-- 6 total weapons (3 switchable, each with their own subtype)
+- 3 switchable weapons
 - Entity that takes knockback that is not the player
 - Different interactions between the weapons
-- Manual
 - Sound Effects
 - Borrowed sprites
-- Start screen with instructions
+- Start screen with manual
 
 
 ## Nice TO Have List
 
 - Original Sprites
 - Style Counter
-- Increasing and decreasing screen size depending on the distance between player and dummy
+- Increasing and decreasing screen size depending on the distance between player and dummy.
+- Each weapon with a different subtype
+- Badges

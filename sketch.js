@@ -13,23 +13,97 @@ let playerSettings = {
   size : 50,
 } ;
 
-let inventory;
-
 let keys = {
   'w': false,
   'a' : false,
   's' : false,
-  'd' : false,
+  'd' : false
 } ;
 
 let keyRecorder = [];
 
 
-class Weapons {
-  constructor() {
 
+
+class Ranged {
+  constructor(type) {
+    this.type = type;
+    this.subs = [];
+  }
+
+  
+
+}
+
+class Dual extends Ranged {
+  constructor(name) {
+    super(type);
+    this.name = name;
+  }
+
+}
+
+class Cannon extends Ranged {
+  constructor(name) {
+    super(type);
+    this.name = name;
+  }
+
+}
+
+class Melee {
+  constructor(type) {
+    this.type = type;
+    this.subs = [];
+  }
+
+}
+
+class Sword1 extends Melee {
+  constructor(name) {
+    super(type);
+    this.name = name;
+  }
+
+}
+
+class Sword2 extends Melee {
+  constructor(name) {
+    super(type);
+    this.name = name;
+  }
+
+}
+
+class Specials {
+  constructor(type) {
+    this.type = type;
+    this.subs = [];
+  }
+
+}
+
+class Bomb extends Specials {
+  constructor(name) {
+    super(type);
+    this.name = name;
+  }
+
+}
+
+class Lightning extends Specials {
+  constructor(name) {
+    super(type);
+    this.name = name;
   }
 }
+
+let rangedSelection;
+let meleeSelection;
+let specialSelection;
+let inventory = [];
+
+let curWeapon;
 
 class Entities {
   constructor() {
@@ -66,12 +140,32 @@ class Player extends Entities {
   }
 }
 
+class Dummy extends Entities {
+  constructor(settings) {
+    super();
+    this.x = settings.x;
+    this.y = settings.y;
+    this.dx = settings.dx;
+    this.dy = settings.dy;
+    this.walkspeed = settings.walkspeed;
+    this.size = settings.size;
+  }
+}
+
 
 
 
 
 async function setup() {
   createCanvas(windowWidth, windowHeight);
+  
+  rangedSelection = new Ranged('gun');
+  meleeSelection = new Melee('sword');
+  specialSelection = new Specials('special');
+
+  inventory.push(rangedSelection);
+  inventory.push(meleeSelection);
+  inventory.push(specialSelection);
 
   playerSettings = { x : width/2, y : height/2};
   player = new Player(playerSettings);
@@ -84,11 +178,8 @@ function draw() {
   player.move();
   player.display();
 
-  console.log(keys);
+  console.log(inventory.map(thing => thing.type));
 }
-
-
-
 
 function keyStateBooleans() { // 2 and a half work periods and this is the code i just needed, omfg bruh
   for (k in keys) {
