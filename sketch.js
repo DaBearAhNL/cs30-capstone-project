@@ -36,7 +36,7 @@ class Ranged {
 }
 
 class Dual extends Ranged {
-  constructor(name) {
+  constructor(name, type) {
     super(type);
     this.name = name;
   }
@@ -44,7 +44,7 @@ class Dual extends Ranged {
 }
 
 class Cannon extends Ranged {
-  constructor(name) {
+  constructor(name, type) {
     super(type);
     this.name = name;
   }
@@ -60,7 +60,7 @@ class Melee {
 }
 
 class Sword1 extends Melee {
-  constructor(name) {
+  constructor(name, type) {
     super(type);
     this.name = name;
   }
@@ -68,7 +68,7 @@ class Sword1 extends Melee {
 }
 
 class Sword2 extends Melee {
-  constructor(name) {
+  constructor(name, type) {
     super(type);
     this.name = name;
   }
@@ -84,7 +84,7 @@ class Specials {
 }
 
 class Bomb extends Specials {
-  constructor(name) {
+  constructor(name, type) {
     super(type);
     this.name = name;
   }
@@ -92,11 +92,18 @@ class Bomb extends Specials {
 }
 
 class Lightning extends Specials {
-  constructor(name) {
+  constructor(name, type) {
     super(type);
     this.name = name;
   }
 }
+
+let dualGuns;
+let strongCannon;
+let redSword;
+let flyingSword;
+let bombTool;
+let summonableLightning;
 
 let rangedSelection;
 let meleeSelection;
@@ -158,10 +165,21 @@ class Dummy extends Entities {
 
 async function setup() {
   createCanvas(windowWidth, windowHeight);
-  
+
   rangedSelection = new Ranged('gun');
   meleeSelection = new Melee('sword');
   specialSelection = new Specials('special');
+
+  dualGuns = new Dual('two items', 'gun');
+  strongCannon = new Cannon('heaven pierce her', 'gun');
+  redSword = new Sword1('murasama', 'sword');
+  flyingSword = new Sword2('monomer', 'sword');
+  bombTool = new Bomb('a bomb', 'sword');
+  summonableLightning = new Lightning('zeus', 'sword');
+  
+  rangedSelection.subs.push(dualGuns, strongCannon);
+  meleeSelection.subs.push(redSword, flyingSword);
+  specialSelection.subs.push(bombTool, summonableLightning);
 
   inventory.push(rangedSelection);
   inventory.push(meleeSelection);
@@ -169,6 +187,8 @@ async function setup() {
 
   playerSettings = { x : width/2, y : height/2};
   player = new Player(playerSettings);
+
+  curWeapon = inventory[0].subs[0].name;
 }
 
 function draw() {
@@ -178,7 +198,7 @@ function draw() {
   player.move();
   player.display();
 
-  console.log(inventory.map(thing => thing.type));
+  console.log(curWeapon);
 }
 
 function keyStateBooleans() { // 2 and a half work periods and this is the code i just needed, omfg bruh
@@ -188,4 +208,8 @@ function keyStateBooleans() { // 2 and a half work periods and this is the code 
       keys[k] = true;
     }
   }
+}
+
+function changeItem() {
+  
 }
