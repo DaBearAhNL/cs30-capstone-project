@@ -3,7 +3,6 @@
 // START DATE : 11/25/2026
 //
 
-let player;
 let playerSettings = {
   x : 0,
   y : 0,
@@ -14,103 +13,78 @@ let playerSettings = {
 } ;
 
 let keys = {
-  'w': false,
+  'w' : false,
   'a' : false,
   's' : false,
-  'd' : false
+  'd' : false,
+  '1' : false,
+  '2' : false,
+  '3' : false,
+  'e' : false,
 } ;
 
-let keyRecorder = [];
 
 
-
-
-class Ranged {
-  constructor(type) {
-    this.type = type;
-    this.subs = [];
-  }
-
-  
-
-}
-
-class Dual extends Ranged {
-  constructor(name, type) {
-    super(type);
-    this.name = name;
-  }
-
-}
-
-class Cannon extends Ranged {
-  constructor(name, type) {
-    super(type);
-    this.name = name;
-  }
-
-}
-
-class Melee {
-  constructor(type) {
-    this.type = type;
-    this.subs = [];
-  }
-
-}
-
-class Sword1 extends Melee {
-  constructor(name, type) {
-    super(type);
-    this.name = name;
-  }
-
-}
-
-class Sword2 extends Melee {
-  constructor(name, type) {
-    super(type);
-    this.name = name;
-  }
-
-}
-
-class Specials {
-  constructor(type) {
-    this.type = type;
-    this.subs = [];
-  }
-
-}
-
-class Bomb extends Specials {
-  constructor(name, type) {
-    super(type);
-    this.name = name;
-  }
-
-}
-
-class Lightning extends Specials {
-  constructor(name, type) {
-    super(type);
-    this.name = name;
+class Weapons {
+  constructor() {
+    this.name = 'idk';
   }
 }
 
-let dualGuns;
-let strongCannon;
-let redSword;
-let flyingSword;
-let bombTool;
-let summonableLightning;
+class Dual extends Weapons {
+  constructor() {
+    super();
+    this.name = 'two guns';
+  }
+}
+class Piercer extends Weapons {
+  constructor() {
+    super();
+    this.name = 'heaven pierce her';
+  }
+}
+class Red extends Weapons {
+  constructor() {
+    super();
+    this.name = 'king geedorah';
+  }
+}
+class Flying extends Weapons {
+  constructor() {
+    super();
+    this.name = 'monomer';
+  }
+}
+class Bomb extends Weapons {
+  constructor() {
+    super();
+    this.name = 'bomb';
+  }
+}
+class Thunder extends Weapons {
+  constructor() {
+    super();
+    this.name = 'zeus';
+  }
+}
 
-let rangedSelection;
-let meleeSelection;
-let specialSelection;
-let inventory = [];
+let duelwield = new Dual();
+let sniper = new Piercer();
+let redsword = new Red();
+let flyingsword = new Flying();
+let bombtool = new Bomb();
+let zeustool = new Thunder();
 
-let curWeapon;
+const meleeSelection = [duelwield, sniper];
+const rangedSelection = [redsword, flyingsword];
+const specialSelection = [bombtool, zeustool];
+const weaponInventory = [meleeSelection, rangedSelection, specialSelection];
+
+let selectionOn = meleeSelection;
+let weaponOn;
+let currentWeapon;
+
+
 
 class Entities {
   constructor() {
@@ -119,10 +93,8 @@ class Entities {
     this.dx = 0;
     this.dy = 0;
     this.size = 0;
-    
   }
 }
-
 class Player extends Entities {
   constructor(settings) {
     super();
@@ -133,7 +105,6 @@ class Player extends Entities {
     this.walkspeed = settings.walkspeed;
     this.size = settings.size;
   }
-
   move() {
     this.dx = (keys.d ? 5 : 0) - (keys.a ? 5 : 0);
     this.dy = (keys.s ? 5 : 0) - (keys.w ? 5 : 0);
@@ -141,12 +112,10 @@ class Player extends Entities {
     this.x += this.dx;
     this.y += this.dy;
   }
-
   display() {
     rect(this.x, this.y, 50, 50);
   }
 }
-
 class Dummy extends Entities {
   constructor(settings) {
     super();
@@ -159,36 +128,17 @@ class Dummy extends Entities {
   }
 }
 
+let player;
+
 
 
 
 
 async function setup() {
   createCanvas(windowWidth, windowHeight);
-
-  rangedSelection = new Ranged('gun');
-  meleeSelection = new Melee('sword');
-  specialSelection = new Specials('special');
-
-  dualGuns = new Dual('two items', 'gun');
-  strongCannon = new Cannon('heaven pierce her', 'gun');
-  redSword = new Sword1('murasama', 'sword');
-  flyingSword = new Sword2('monomer', 'sword');
-  bombTool = new Bomb('a bomb', 'sword');
-  summonableLightning = new Lightning('zeus', 'sword');
-  
-  rangedSelection.subs.push(dualGuns, strongCannon);
-  meleeSelection.subs.push(redSword, flyingSword);
-  specialSelection.subs.push(bombTool, summonableLightning);
-
-  inventory.push(rangedSelection);
-  inventory.push(meleeSelection);
-  inventory.push(specialSelection);
-
   playerSettings = { x : width/2, y : height/2};
   player = new Player(playerSettings);
 
-  curWeapon = inventory[0].subs[0].name;
 }
 
 function draw() {
@@ -197,8 +147,9 @@ function draw() {
 
   player.move();
   player.display();
+  changeItem();
 
-  console.log(curWeapon);
+  
 }
 
 function keyStateBooleans() { // 2 and a half work periods and this is the code i just needed, omfg bruh
@@ -210,6 +161,35 @@ function keyStateBooleans() { // 2 and a half work periods and this is the code 
   }
 }
 
+function* cycleSubTypes(selectionOn) {
+  while (selectionOn) {
+    yield* selectionOn;
+  }
+}
+
 function changeItem() {
-  
+  let dissonancePreventor = false;
+  if (keys[1]) {
+    selectionOn = meleeSelection;
+    
+  }
+  else if (keys[2]) {
+    selectionOn = rangedSelection;
+  }
+  else if (keys[3]) {
+    selectionOn = specialSelection;
+    
+  }
+
+  weaponOn = cycleSubTypes(selectionOn);
+  currentWeapon = weaponOn.next().value;
+  console.log(selectionOn);
+  console.log(currentWeapon);
+
+  // if (keys['e']) {
+  //   currentWeapon = weaponOn.next().value;
+  //   console.log(selectionOn);
+  //   console.log(currentWeapon);
+  // }
+
 }
