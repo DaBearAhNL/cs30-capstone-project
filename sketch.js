@@ -147,7 +147,7 @@ function draw() {
 
   player.move();
   player.display();
-  changeItem();
+  changeItem(key);
 
   
 }
@@ -162,29 +162,26 @@ function keyStateBooleans() { // 2 and a half work periods and this is the code 
 }
 
 function* cycleSubTypes(selectionOn) {
-  while (selectionOn) {
-    yield* selectionOn;
-  }
+  yield* selectionOn;
 }
 
 function changeItem() {
-  let dissonancePreventor = false;
   if (keys[1]) {
     selectionOn = meleeSelection;
-    
+
   }
   else if (keys[2]) {
     selectionOn = rangedSelection;
   }
   else if (keys[3]) {
     selectionOn = specialSelection;
-    
   }
 
   weaponOn = cycleSubTypes(selectionOn);
-  currentWeapon = weaponOn.next().value;
-  console.log(selectionOn);
-  console.log(currentWeapon);
+  
+  console.log(weaponOn.next().value);
+  console.log(weaponOn.next().value);
+
 
   // if (keys['e']) {
   //   currentWeapon = weaponOn.next().value;
