@@ -7,7 +7,6 @@
 ## Needs To Have List
 
 - Advanced base movement settings : 
-    - Wall jumping
     - Dashing
     - Ground slams
 

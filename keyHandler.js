@@ -3,13 +3,18 @@ let keys = {
 
 let keyInstanceRecorder = [];
 
-function detectNewKeyPressed(e) {
-  if (typeof e !== 'object' && !(e in keys)) {
-    let newKey = {e};
-    let keyProperties = {beenPressed : false};
-    Object.assign(newKey, keyProperties);
-    Object.assign(keys, newKey);
+function detectNewKeyPressed(item) {
+  let itemData = {};
+  if (item) {
+    if (typeof item !== 'object' && !(item in keys)) {
+      let newKey = {[item] : true};
+      
+      
+      Object.assign(keys, newKey);
+      
+    }
   }
+
 }
 
 function keyStateBooleans() {
@@ -21,3 +26,5 @@ function keyStateBooleans() {
     }
   }
 }
+
+
