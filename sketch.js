@@ -13,8 +13,8 @@ function draw() {
   background(220);
 
   detectNewKeyPressed(key);
-  keyStateBooleans();
-  console.log(key, keys);
+  keyStateBooleans(key);
+  
 
   player.move();
   player.display();

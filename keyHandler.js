@@ -3,28 +3,28 @@ let keys = {
 
 let keyInstanceRecorder = [];
 
-function detectNewKeyPressed(item) {
-  let itemData = {};
-  if (item) {
-    if (typeof item !== 'object' && !(item in keys)) {
-      let newKey = {[item] : true};
-      
-      
+function detectNewKeyPressed(e) {
+  if (e) {
+    if (typeof e !== 'object' && !(e in keys)) {
+      let newKey = {[e] : true};
       Object.assign(keys, newKey);
-      
-    }
-  }
-
-}
-
-function keyStateBooleans() {
-  for (k in keys) {
-    keys[k] = false;
-    if (keyIsDown(k)) {
-      keys[k] = true;
-      console.log(keys);
     }
   }
 }
+
+function keyStateBooleans(e) {
+  
+  if (keyIsDown(e)) {
+    keys[e] = true;
+    console.log(key, keys);
+  }
+  window.keyReleased = () => {
+    keys[e] = false;
+    delete keys[e];
+  } ;
+
+  
+}
+
 
 
