@@ -93,8 +93,8 @@ class Player extends Entities {
     this.size = settings.size;
   }
   move() {
-    this.dx = (keys.d ? 5 : 0) - (keys.a ? 5 : 0);
-    this.dy = (keys.s ? 5 : 0) - (keys.w ? 5 : 0);
+    this.dx = (keysBeingPressed.d ? 5 : 0) - (keysBeingPressed.a ? 5 : 0);
+    this.dy = (keysBeingPressed.s ? 5 : 0) - (keysBeingPressed.w ? 5 : 0);
 
     this.x += this.dx;
     this.y += this.dy;

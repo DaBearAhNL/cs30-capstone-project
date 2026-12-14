@@ -1,30 +1,37 @@
-let keys = {
-} ;
+let keysBeingPressed = {} ;
 
 let keyInstanceRecorder = [];
 
-function detectNewKeyPressed(e) {
-  if (e) {
-    if (typeof e !== 'object' && !(e in keys)) {
-      let newKey = {[e] : true};
-      Object.assign(keys, newKey);
+function detectNewKeyPressed() {
+  if (key) {
+    if (typeof key !== 'object' && !(key in keysBeingPressed)) {
+      let newKey = {[key] : true};
+      Object.assign(keysBeingPressed, newKey);
     }
   }
-}
-
-function keyStateBooleans(e) {
-  
-  if (keyIsDown(e)) {
-    keys[e] = true;
-    console.log(key, keys);
-  }
-  window.keyReleased = () => {
-    keys[e] = false;
-    delete keys[e];
+  keyPressed = () => {
+    if (key === keyInstanceRecorder.at(-1)) {
+      if (!(key in keysBeingPressed)) {
+        keyInstanceRecorder.push(key);
+      }
+    }
+    else {
+      keyInstanceRecorder.push(key);
+    }
+    console.log(keyInstanceRecorder);
   } ;
-
-  
 }
 
+function keyStateBooleans() {
+  for (let keys in keysBeingPressed) {
+    if (!keyIsDown(keys)) {
+      delete keysBeingPressed[keys];
+    }
+  }
+  if (keyIsDown(key)) {
+    keysBeingPressed[key] = true;
+  }
+}
 
-
+// hopefully the philosophy behind this works as intended where whenever i press an input in keyInstanceRecorder, an event that needs to detect if that key is there will
+// take it from the recorder and put it in their own recorder maybe to then activate said event
