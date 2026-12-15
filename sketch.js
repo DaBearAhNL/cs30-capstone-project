@@ -15,7 +15,6 @@ function draw() {
   detectNewKeyPressed();
   keyStateBooleans();
   
-
   player.move();
   player.display();
 }
