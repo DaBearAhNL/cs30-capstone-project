@@ -14,7 +14,7 @@ function detectNewKeyPressed() {
       if (!(key in keysBeingPressed)) {
         keyInstanceRecorder.push(key);
       }
-    }
+    }     
     else {
       keyInstanceRecorder.push(key);
     }

@@ -1,12 +1,5 @@
 
-let playerSettings = {
-  x : 0,
-  y : 0,
-  dx : 0,
-  dy : 0,
-  walkspeed : 10,
-  size : 50,
-} ;
+
 
 
 

@@ -4,8 +4,8 @@
 //
 async function setup() {
   createCanvas(windowWidth, windowHeight);
-  playerSettings = { x : width/2, y : height/2};
-  player = new Player(playerSettings);
+  initiateEntities();
+  
 
 }
 
@@ -15,6 +15,6 @@ function draw() {
   detectNewKeyPressed();
   keyStateBooleans();
   
-  player.move();
-  player.display();
+  player.update();
+  console.log(playerSettings.dx);
 }
