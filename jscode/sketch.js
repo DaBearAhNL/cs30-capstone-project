@@ -11,10 +11,6 @@ async function setup() {
 
 function draw() {
   background(220);
-
-  detectNewKeyPressed();
-  keyStateBooleans();
   
   player.update();
-  console.log(playerSettings.dx);
 }

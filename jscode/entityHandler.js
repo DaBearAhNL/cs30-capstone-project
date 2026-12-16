@@ -23,13 +23,21 @@ class Player extends Entities {
   }
 
   move() {
-    this.dx = (keysBeingPressed.d ? this.walkspeed : 0) - (keysBeingPressed.a ? this.walkspeed : 0);
-    this.dy = (keysBeingPressed.s ? this.walkspeed : 0) - (keysBeingPressed.w ? this.walkspeed : 0);
-  }
-
-  moveMain() {
-    this.x += this.dx;
-    this.y += this.dy;
+    if (keyIsDown('a')) {
+      this.dx = -this.walkspeed;
+    }
+    else if (keyIsDown('d')) {
+      this.dx = this.walkspeed;
+    }
+    else if (keyIsDown('s')) {
+      this.dy = this.walkspeed;
+    }
+    else if (keyIsDown('w')) {
+      this.dy = -this.walkspeed;
+    }
+    else {
+      this.dx = 0;
+    }
   }
 
   border() {
@@ -42,16 +50,32 @@ class Player extends Entities {
     else if (this.y < 0) {
       this.y = 0;
     }
-    else if (this.y > height) {
-      this.y = height;
+    else if (this.y + this.size > height) {
+      this.y = height - this.size;
     }
+  }
+
+  gravity() {
+    if (this.y + this.size < height) {
+      this.dy += 2;
+    }
+    else {
+      this.dy = 0;
+    }
+    
   }
 
   display() {
     rect(this.x, this.y, this.size);
   }
 
+  moveMain() {
+    this.x += this.dx;
+    this.y += this.dy;
+  }
+
   update() {
+    this.gravity();
     this.move();
     this.moveMain();
     this.border();

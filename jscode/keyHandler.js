@@ -1,4 +1,4 @@
-let keysBeingPressed = {} ;
+
 
 let keyInstanceRecorder = [];
 
@@ -18,7 +18,7 @@ function detectNewKeyPressed() {
     else {
       keyInstanceRecorder.push(key);
     }
-    console.log(keyInstanceRecorder);
+    console.log(keysBeingPressed);
   } ;
 }
 
