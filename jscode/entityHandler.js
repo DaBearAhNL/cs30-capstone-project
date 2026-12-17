@@ -14,6 +14,8 @@ class Entities {
     this.dy = settings.dy;
     this.size = settings.size;
     this.walkspeed = settings.walkspeed;
+    this.facedir = settings.facedir;
+    this.dirValue = 1;
   }
 }
 
@@ -22,22 +24,25 @@ class Player extends Entities {
     super(playerSettings);
   }
 
-  move() {
+  defaultMovement() {
     if (keyIsDown('a')) {
       this.dx = -this.walkspeed;
+      this.facedir = -this.dirValue;
     }
     else if (keyIsDown('d')) {
       this.dx = this.walkspeed;
-    }
-    else if (keyIsDown('s')) {
-      this.dy = this.walkspeed;
-    }
-    else if (keyIsDown('w')) {
-      this.dy = -this.walkspeed;
+      this.facedir = this.dirValue;
     }
     else {
       this.dx = 0;
     }
+
+    if (!keysBeingPressed[' '] && keyIsDown(' ')) {
+      console.log('think');
+    }
+
+  
+    
   }
 
   border() {
@@ -69,15 +74,15 @@ class Player extends Entities {
     rect(this.x, this.y, this.size);
   }
 
-  moveMain() {
+  addVelocities() {
     this.x += this.dx;
     this.y += this.dy;
   }
 
   update() {
     this.gravity();
-    this.move();
-    this.moveMain();
+    this.defaultMovement();
+    this.addVelocities();
     this.border();
     this.display();
   }
@@ -97,6 +102,7 @@ function initiateEntities() {
     dy : 0,
     walkspeed : 5,
     size : 50,
+    facedir : 1
   } ;
   
   player = new Player(playerSettings);
