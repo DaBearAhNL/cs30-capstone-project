@@ -1,7 +1,7 @@
 // Capstone Project
 // Newell Devera
-// START DATE : 11/25/2026
-//
+// START DATE : 11/25/2026 <-- its 12/18/2026 and i barely made progress, thats disappointing
+
 async function setup() {
   createCanvas(windowWidth, windowHeight);
   initiateEntities();
@@ -11,8 +11,10 @@ async function setup() {
 
 function draw() {
   background(220);
-  keyStateBooleans();
-  detectNewKeyPressed();
+  
 
   player.update();
+
+  keyStateBooleans();
+  detectNewKeyPressed();
 }

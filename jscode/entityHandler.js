@@ -1,3 +1,7 @@
+// basis for velocity https://editor.p5js.org/7021835/sketches/hYwzTPrAb
+
+const GRAVITY = 1.5;
+const DELTATIME = 1.67;
 
 let player;
 let playerSettings;
@@ -16,6 +20,9 @@ class Entities {
     this.walkspeed = settings.walkspeed;
     this.facedir = settings.facedir;
     this.dirValue = 1;
+
+    this.mass = 0;
+    this.drag = 0;
   }
 }
 
@@ -38,11 +45,21 @@ class Player extends Entities {
     }
 
     if (!keysBeingPressed[' '] && keyIsDown(' ')) {
-      console.log('think');
+      let jumpPower = 20;
+      this.dy = 0;
+      this.dy -= jumpPower;
     }
 
-  
-    
+    else if(!keysBeingPressed['Shift'] && keyIsDown('Shift')) {
+      this.dx += 100 * this.facedir;
+      
+    }
+  }
+
+  velocityTest() {
+    let forceApplied = 10;
+    let theta = 0;
+    let accelX, accelY, deltaVx, deltaVy;
   }
 
   border() {
@@ -61,12 +78,8 @@ class Player extends Entities {
   }
 
   gravity() {
-    if (this.y + this.size < height) {
-      this.dy += 2;
-    }
-    else {
-      this.dy = 0;
-    }
+    let addGrav = this.y + this.size < height ? GRAVITY : 0;
+    this.dy += addGrav;
     
   }
 
