@@ -2,6 +2,7 @@
 
 const GRAVITY = 1.5;
 const DELTATIME = 1.67;
+const AIR_RESIST = 0.75;
 
 let player;
 let playerSettings;
@@ -18,11 +19,11 @@ class Entities {
     this.dy = settings.dy;
     this.size = settings.size;
     this.walkspeed = settings.walkspeed;
-    this.facedir = settings.facedir;
-    this.dirValue = 1;
+    // this.facedir = settings.facedir;
+    // this.dirValue = 1;
 
-    this.mass = 0;
-    this.drag = 0;
+    this.mass = 5;
+    
   }
 }
 
@@ -31,51 +32,72 @@ class Player extends Entities {
     super(playerSettings);
   }
 
-  defaultMovement() {
-    if (keyIsDown('a')) {
-      this.dx = -this.walkspeed;
-      this.facedir = -this.dirValue;
-    }
-    else if (keyIsDown('d')) {
-      this.dx = this.walkspeed;
-      this.facedir = this.dirValue;
-    }
-    else {
-      this.dx = 0;
-    }
+  // defaultMovement() {
+  //   if (keyIsDown('a')) {
+  //     this.dx = -this.walkspeed;
+  //     this.facedir = -this.dirValue;
+  //   }
+  //   else if (keyIsDown('d')) {
+  //     this.dx = this.walkspeed;
+  //     this.facedir = this.dirValue;
+  //   }
+  //   else {
+  //     this.dx = 0;
+  //   }
 
-    if (!keysBeingPressed[' '] && keyIsDown(' ')) {
-      let jumpPower = 20;
-      this.dy = 0;
-      this.dy -= jumpPower;
-    }
+  //   if (!keysBeingPressed[' '] && keyIsDown(' ')) {
+  //     let jumpPower = 20;
+  //     this.dy = 0;
+  //     this.dy -= jumpPower;
+  //   }
 
-    else if(!keysBeingPressed['Shift'] && keyIsDown('Shift')) {
-      this.dx += 100 * this.facedir;
+  //   else if(!keysBeingPressed['Shift'] && keyIsDown('Shift')) {
+  //     this.dx += 100 * this.facedir;
       
+  //   }
+  // }
+
+  testingAgain() {
+    if (keyIsDown('d')) {
+      this.velocityTest(5, 0);
     }
+    else if (keyIsDown('a')) {
+      this.velocityTest(5, 3.14);
+    }
+
+    
   }
 
-  velocityTest() {
-    let forceApplied = 10;
-    let theta = 0;
-    let accelX, accelY, deltaVx, deltaVy;
+  velocityTest(thrust, thetaDir) {
+    let accelX = thrust*cos(thetaDir)/this.mass;
+    let deltaVx = accelX*DELTATIME;
+    this.dx += deltaVx;
+  }
+
+  dragFunction() {
+    if (Math.abs(this.dx) > 0.15) {
+      this.dx *= AIR_RESIST;
+    }
+    else if (Math.abs(this.dx) <= 0.15) {
+      this.dx = 0;
+    }
   }
 
   border() {
-    if (this.x < 0) {
-      this.x = 0;
-    }
-    else if (this.x > width) {
-      this.x = width;
-    }
-    else if (this.y < 0) {
-      this.y = 0;
-    }
-    else if (this.y + this.size > height) {
-      this.y = height - this.size;
-    }
+  if (this.x < 0) {
+    this.x = 0;
   }
+  else if (this.x + this.size > width) {
+    this.x = width - this.size;
+  }
+
+  if (this.y < 0) {
+    this.y = 0;
+  }
+  else if (this.y + this.size > height) {
+    this.y = height - this.size;
+  }
+}
 
   gravity() {
     let addGrav = this.y + this.size < height ? GRAVITY : 0;
@@ -94,10 +116,12 @@ class Player extends Entities {
 
   update() {
     this.gravity();
-    this.defaultMovement();
+    this.testingAgain();
     this.addVelocities();
+    this.dragFunction();
     this.border();
     this.display();
+    console.log(this.x);
   }
 
 }
