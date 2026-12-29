@@ -62,16 +62,28 @@ class Player extends Entities {
       this.velocityTest(5, 0);
     }
     else if (keyIsDown('a')) {
-      this.velocityTest(5, 3.14);
+      this.velocityTest(5, Math.PI);
     }
 
-    
+    if (!keysBeingPressed[' '] && keyIsDown(' ')) {
+      this.velocityTestYValues(-50, Math.PI/2);
+    }
+    if (!keysBeingPressed['Shift'] && keyIsDown('Shift')) {
+      this.velocityTest(100, Math.PI);
+    }
   }
 
   velocityTest(thrust, thetaDir) {
     let accelX = thrust*cos(thetaDir)/this.mass;
     let deltaVx = accelX*DELTATIME;
     this.dx += deltaVx;
+  }
+
+  velocityTestYValues(thrust, thetaDir) {
+    let accelY = thrust*sin(thetaDir)/this.mass;
+    let deltaVy = accelY*DELTATIME;
+    this.dy = 0;
+    this.dy += deltaVy;
   }
 
   dragFunction() {
