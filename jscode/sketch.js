@@ -5,8 +5,6 @@
 async function setup() {
   createCanvas(windowWidth, windowHeight);
   initiateEntities();
-  
-
 }
 
 function draw() {
@@ -17,4 +15,5 @@ function draw() {
 
   keyStateBooleans();
   detectNewKeyPressed();
+  console.log(keysBeingPressed);
 }

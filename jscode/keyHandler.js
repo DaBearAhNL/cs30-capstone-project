@@ -13,7 +13,7 @@ function detectNewKeyPressed() {
       keyInstanceRecorder.push(key);
     }
 
-    if (typeof key !== 'object' && !(key in keysBeingPressed)) {
+    if (!(key in keysBeingPressed)) {
       let newKey = {[key] : true};
       Object.assign(keysBeingPressed, newKey);
     }

@@ -1,0 +1,3 @@
+let heldWeapon;
+
+let weaponInventory = [];

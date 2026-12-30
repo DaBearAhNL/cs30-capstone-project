@@ -2,8 +2,8 @@
 
 const GRAVITY = 1.5;
 const DELTATIME = 1.67;
-const AIR_RESIST = 0.75;
-const GROUND_FRICTION = -0.25;
+const AIR_RESIST = 0.9;
+const GROUND_FRICTION = 0.15;
 const ENTITY_DIRECTIONS = {
   up : Math.PI/2,
   down : Math.PI + Math.PI/2,
@@ -17,7 +17,6 @@ let playerSettings;
 let dummy;
 let dummySettings;
 
-
 class Entities {
   constructor(settings) {
     this.x = settings.positions.x;
@@ -29,6 +28,7 @@ class Entities {
     this.size = settings.properties.size;
     this.horizontal_face = settings.properties.horizontal_face
     this.mass = settings.properties.mass;
+    this.drag = settings.properties.drag;
 
     this.velocity_selection = settings.velocities;
   }
@@ -54,11 +54,11 @@ class Player extends Entities {
       this.addVelocities(this.velocity_selection.jump_power, ENTITY_DIRECTIONS.up, 'vertical');
     }
 
-    if (!keysBeingPressed['Shift'] && keyIsDown('Shift')) {
+    if (!keysBeingPressed['q'] && keyIsDown('q')) {
+      this.dy = 0;
       this.addVelocities(this.velocity_selection.dash, this.horizontal_face, 'horizontal');
     }
   }
-
 
   addVelocities(thrust, theta, direction) {
     let accel = 0;
@@ -77,8 +77,9 @@ class Player extends Entities {
   }
 
   dragFunction() {
+
     if (Math.abs(this.dx) > 0.15) {
-      this.dx *= AIR_RESIST;
+      this.dx *= AIR_RESIST - GROUND_FRICTION;
     }
     else if (Math.abs(this.dx) <= 0.15) {
       this.dx = 0;
@@ -123,7 +124,6 @@ class Player extends Entities {
     this.dragFunction();
     this.border();
     this.display();
-    console.log(this.x);
   }
 
 }
@@ -143,6 +143,7 @@ function initiateEntities() {
       size : 50,
       horizontal_face : ENTITY_DIRECTIONS.right,
       mass : 5,
+      drag : 0,
     } ,
     velocities : {
       base_walkspeed : 5,
