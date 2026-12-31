@@ -45,11 +45,7 @@ const INPUTS = {
   },
 }
 
-function heldKeys() {
-  if (keyIsDown(65)) {
-    console.log('A is being held');
-  }
-}
+
 
 function keyPressed() {
 }
