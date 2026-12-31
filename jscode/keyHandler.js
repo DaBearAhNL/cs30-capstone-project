@@ -33,21 +33,33 @@
 
 const INPUTS = {
   pressed : {
-    32: null,
-    16: null,
-    49: null,
-    50: null,
-    51: null,
+    'Space': () => player.jump(),
+    'ShiftLeft': () => player.dash(),
+    'ControlLeft': () => player.groundSlam(),
+    'Digit1': null,
+    'Digit2': null,
+    'Digit3': null,
+    'KeyF': null,
   },
   held : {
-    65: () => player.baseMovement('left'),
-    68: () => player.baseMovement('right'),
+    'KeyA': () => player.baseMovement('left'),
+    'KeyD': () => player.baseMovement('right'),
   },
 }
 
-
+function heldKeys() {
+  for (let [input, inputFunction] of Object.entries(INPUTS.held)) {
+    if (keyIsDown(input)) {
+      inputFunction();
+    }
+  }
+  
+}
 
 function keyPressed() {
+  if (code in INPUTS.pressed) {
+    INPUTS.pressed[code]();
+  }
 }
 
 function mousePressed() {

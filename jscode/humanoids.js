@@ -19,7 +19,7 @@ let playerSettings;
 let dummy;
 let dummySettings;
 
-class Entities {
+class Humanoids {
   constructor(settings) {
     this.x = settings.positions.x;
     this.y = settings.positions.y;
@@ -71,6 +71,9 @@ class Entities {
       accel = thrust*cos(theta)/this.mass;
       delta = accel*DELTATIME;
       this.dx += delta;
+    }
+    else if (direction === 'custom') {
+
     }
   }
 
@@ -154,7 +157,7 @@ class Entities {
 
 
 
-class Player extends Entities {
+class Player extends Humanoids {
   constructor() {
     super(playerSettings);
   }
@@ -167,12 +170,25 @@ class Player extends Entities {
       this.horizontal_face = ENTITY_DIRECTIONS.right;
     }
     this.addVelocities(this.velocity_selection.base_walkspeed, this.horizontal_face, 'horizontal')
-    // return `${direction}`;
   }
+
+  jump() {
+    this.addVelocities(this.velocity_selection.jump_power, ENTITY_DIRECTIONS.up, 'vertical');
+  }
+
+  groundSlam() {
+    this.addVelocities(this.velocity_selection.slam, ENTITY_DIRECTIONS.down, 'vertical');
+  }
+
+  dash() {
+    this.addVelocities(this.velocity_selection.dash, this.horizontal_face, 'horizontal');
+  }
+
+
 }
 
 
-class Dummy extends Entities {
+class Dummy extends Humanoids {
   constructor() {
     super();
   }
@@ -196,6 +212,7 @@ function initiateEntities() {
       base_walkspeed : 5,
       dash : 100,
       jump_power : -50,
+      slam : -150,
     } ,
   } ;
   
