@@ -36,9 +36,9 @@ const INPUTS = {
     'Space': () => player.jump(),
     'ShiftLeft': () => player.dash(),
     'ControlLeft': () => player.groundSlam(),
-    'Digit1': null,
-    'Digit2': null,
-    'Digit3': null,
+    'Digit1': () => player.switchWeapons(player.inventory.indexOf()),
+    'Digit2': player.switchWeapons(player.inventory.indexOf()),
+    'Digit3': player.switchWeapons(player.inventory.indexOf()),
     'KeyF': null,
   },
   held : {
@@ -63,5 +63,5 @@ function keyPressed() {
 }
 
 function mousePressed() {
-
+  player.fireTest()
 }

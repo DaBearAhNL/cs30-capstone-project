@@ -1,5 +1,3 @@
-
-
 class Gun {
   constructor() {
     this.name = 'Giles and Goransson'

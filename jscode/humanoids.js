@@ -160,6 +160,7 @@ class Humanoids {
 class Player extends Humanoids {
   constructor() {
     super(playerSettings);
+    this.inventory = ['gun','sword','bomb'];
   }
 
   baseMovement(direction) {
@@ -184,13 +185,21 @@ class Player extends Humanoids {
     this.addVelocities(this.velocity_selection.dash, this.horizontal_face, 'horizontal');
   }
 
+  switchWeapons(weapon) {
+    if (Number.isInteger(weapon) && weapon > 0 && weapon < 4)
+    this.currentWeapon = equipWeapon.get(this.inventory[weapon - 1]);
+  }
 
+  fireTest() {
+    console.log(this.currentWeapon);
+  }
 }
 
 
 class Dummy extends Humanoids {
   constructor() {
     super();
+    
   }
 }
 
@@ -206,7 +215,8 @@ function initiateEntities() {
       mass : 5,
       drag : 0,
       isAirborne : false,
-      currentWeapon : null,
+      currentWeapon : equipWeapon.get(weaponInventory[0]),
+      previousWeapon : null,
     } ,
     velocities : {
       base_walkspeed : 5,
