@@ -6,7 +6,7 @@
 
 async function setup() {
   createCanvas(windowWidth, windowHeight);
-  initiateEntities();
+  initiateHumanoids();
 }
 
 function draw() {

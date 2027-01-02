@@ -36,9 +36,9 @@ const INPUTS = {
     'Space': () => player.jump(),
     'ShiftLeft': () => player.dash(),
     'ControlLeft': () => player.groundSlam(),
-    'Digit1': () => player.switchWeapons(player.inventory.indexOf()),
-    'Digit2': player.switchWeapons(player.inventory.indexOf()),
-    'Digit3': player.switchWeapons(player.inventory.indexOf()),
+    'Digit1': () => player.switchWeapons(player.inventory.indexOf('gun')),
+    'Digit2': () => player.switchWeapons(player.inventory.indexOf('sword')),
+    'Digit3': () => player.switchWeapons(player.inventory.indexOf('bomb')),
     'KeyF': null,
   },
   held : {

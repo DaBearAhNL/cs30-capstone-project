@@ -1,3 +1,13 @@
+class Weapon {
+  constructor(setting) {
+    this.name;
+  }
+
+  firingTest() {
+    console.log(this.name)
+  }
+}
+
 class Gun {
   constructor() {
     this.name = 'Giles and Goransson'
@@ -19,3 +29,15 @@ class Special {
 let gunWeapon = new Gun();
 let meleeWeapon = new Melee();
 let specialWeapon = new Special();
+
+function initiateWeapons() {
+  gunSettings = {
+    name : 'Giles and Goransson'
+  }
+  meleeSettings = {
+    name : 'King Geedorah'
+  }
+  specialSettings = {
+    name : 'Blackerberry'
+  }
+}
